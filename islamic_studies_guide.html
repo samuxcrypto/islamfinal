@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Islamic Studies — Study Guide</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#171d27; --accent:#2e8b8b; --accent2:#d4af37;
+    --text:#e8e6e1; --muted:#9aa5b1; --good:#3fae6a; --bad:#d9534f; --border:#2a3340;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'Georgia', 'Times New Roman', serif; background:var(--bg); color:var(--text);
+    line-height:1.55;
+  }
+  header{
+    padding:36px 20px 24px; text-align:center; background:linear-gradient(180deg,#141a23,#0f1419);
+    border-bottom:1px solid var(--border);
+  }
+  header h1{ margin:0; font-size:1.9rem; color:var(--accent2); letter-spacing:.5px;}
+  header p{ margin:8px 0 0; color:var(--muted); font-family:Arial,sans-serif; font-size:.95rem;}
+  nav{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:16px 12px;
+    background:var(--panel); position:sticky; top:0; z-index:10; border-bottom:1px solid var(--border);
+  }
+  nav button{
+    font-family:Arial,sans-serif; background:transparent; color:var(--text); border:1px solid var(--border);
+    padding:9px 16px; border-radius:20px; cursor:pointer; font-size:.85rem; transition:.2s;
+  }
+  nav button:hover{ border-color:var(--accent); }
+  nav button.active{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  main{ max-width:840px; margin:0 auto; padding:28px 18px 60px; }
+  section{ display:none; }
+  section.active{ display:block; }
+  .item{
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    padding:18px 20px; margin-bottom:14px;
+  }
+  .item .q{ font-weight:bold; margin-bottom:10px; color:var(--text); }
+  .item .qnum{ color:var(--accent2); margin-right:6px; }
+  .opts{ display:grid; gap:8px; }
+  .opt{
+    font-family:Arial,sans-serif; font-size:.92rem; padding:9px 12px; border:1px solid var(--border);
+    border-radius:7px; cursor:pointer; transition:.15s; background:#1c2330;
+  }
+  .opt:hover{ border-color:var(--accent); }
+  .opt.correct{ background:rgba(63,174,106,.18); border-color:var(--good); color:#bdf2cf; }
+  .opt.incorrect{ background:rgba(217,83,79,.18); border-color:var(--bad); color:#f7c9c7; }
+  .opt.disabled{ pointer-events:none; }
+  .tf-buttons{ display:flex; gap:10px; }
+  .tf-buttons button{
+    font-family:Arial,sans-serif; flex:1; padding:9px; border-radius:7px; border:1px solid var(--border);
+    background:#1c2330; color:var(--text); cursor:pointer; font-size:.9rem;
+  }
+  .tf-buttons button.correct{ background:rgba(63,174,106,.18); border-color:var(--good); color:#bdf2cf; }
+  .tf-buttons button.incorrect{ background:rgba(217,83,79,.18); border-color:var(--bad); color:#f7c9c7; }
+  .fib-input{
+    font-family:Arial,sans-serif; width:100%; padding:8px 10px; border-radius:7px; border:1px solid var(--border);
+    background:#1c2330; color:var(--text); font-size:.9rem;
+  }
+  .fib-check{
+    font-family:Arial,sans-serif; margin-top:8px; padding:7px 14px; border-radius:7px; border:none;
+    background:var(--accent); color:#fff; cursor:pointer; font-size:.85rem;
+  }
+  .fib-result{ margin-top:8px; font-family:Arial,sans-serif; font-size:.85rem; }
+  .fib-result.good{ color:var(--good); }
+  .fib-result.bad{ color:var(--bad); }
+  .ans-toggle{
+    font-family:Arial,sans-serif; margin-top:6px; background:none; border:none; color:var(--accent2);
+    cursor:pointer; font-size:.82rem; text-decoration:underline; padding:0;
+  }
+  .ans-box{
+    display:none; margin-top:10px; padding:10px 14px; background:#1c2330; border-left:3px solid var(--accent2);
+    font-family:Arial,sans-serif; font-size:.9rem; color:#cdd5dc; border-radius:0 6px 6px 0;
+  }
+  .ans-box.show{ display:block; }
+  .score-bar{
+    font-family:Arial,sans-serif; text-align:center; padding:12px; margin-bottom:18px; border-radius:8px;
+    background:#1c2330; border:1px solid var(--border); color:var(--muted); font-size:.9rem;
+  }
+  .score-bar span{ color:var(--accent2); font-weight:bold; }
+  .reset-btn{
+    font-family:Arial,sans-serif; display:block; margin:0 auto 20px; padding:8px 18px; border-radius:20px;
+    border:1px solid var(--border); background:transparent; color:var(--muted); cursor:pointer; font-size:.8rem;
+  }
+  .reset-btn:hover{ border-color:var(--accent); color:var(--text); }
+  .sqa-q{ font-weight:bold; margin-bottom:6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Islamic Studies — Comprehensive Study Guide</h1>
+  <p>40 MCQs · 40 Fill-in-the-Blanks · 40 True/False · 40 Short Answers</p>
+</header>
+
+<nav>
+  <button class="navbtn active" data-target="mcq">Multiple Choice</button>
+  <button class="navbtn" data-target="fib">Fill in the Blanks</button>
+  <button class="navbtn" data-target="tf">True / False</button>
+  <button class="navbtn" data-target="sqa">Short Answers</button>
+</nav>
+
+<main>
+  <section id="mcq" class="active">
+    <div class="score-bar">Score: <span id="mcq-score">0</span> / 40</div>
+    <div id="mcq-list"></div>
+  </section>
+
+  <section id="fib">
+    <div class="score-bar">Score: <span id="fib-score">0</span> / 40</div>
+    <div id="fib-list"></div>
+  </section>
+
+  <section id="tf">
+    <div class="score-bar">Score: <span id="tf-score">0</span> / 40</div>
+    <div id="tf-list"></div>
+  </section>
+
+  <section id="sqa">
+    <div id="sqa-list"></div>
+  </section>
+
+  <button class="reset-btn" onclick="location.reload()">Reset Progress</button>
+</main>
+
+<script>
+const mcqData = [
+["What is the literal meaning of the word Islam?",["War","Submission and peace","Strength","History"],1],
+["The servants of the All-Merciful are characterized by walking on the earth ____.",["Proudly","Quickly","Humbly","Loudly"],2],
+["The most fundamental teaching of Islam is ____.",["Zakat","Tawheed (Unity of God)","Jihad","Hajj"],1],
+["Which type of Shirk involves the belief that someone else creates or gives life along with Allah?",["Minor Shirk","Hidden Shirk","Major Shirk","Temporary Shirk"],2],
+["Many scholars accept cryptocurrency as ____ because it can be owned and traded.",["Property (māl)","Haram wealth","National currency","Riba"],0],
+["According to the IIFA, cultivated meat is permissible if the cells are derived from a ____.",["Living pig","Halal animal slaughtered Islamically","Any wild animal","Laboratory synthetic"],1],
+["The sale and purchase of human organs is strictly ____.",["Recommended","Permissible","Haram","Makruh"],2],
+["The majority of contemporary fatwa councils deem vaping ____.",["Mandatory","Haram","Halal","Sunnah"],1],
+["The cornerstone of the Islamic political system is ____.",["Capitalism","Tawhid","Democracy","Monarchy"],1],
+["The concept of Hakimiyyah refers to ____ alone.",["The People's sovereignty","The King's power","Divine sovereignty (Allah)","The Army's rule"],2],
+["Shura is the fundamental principle of ____ in an Islamic state.",["War","Consultation","Taxation","Education"],1],
+["Humans are appointed as Allah's ____ (Khalifah) on Earth.",["Masters","Vicegerents","Owners","Opponents"],1],
+["Iman consists of firm conviction in the heart, verbal testimony, and ____.",["Manifestation through actions","Mere thoughts","Wealth accumulation","Secret beliefs"],0],
+["Which Hadith distinguishes between the layers of Islam and Iman?",["Hadith of Bukhari","Hadith of Gabriel","Hadith of Intention","Hadith of Truth"],1],
+["The Angel of Revelation who brought the Quran to the Prophet was ____.",["Mika'il","Israfil","Jibril","Azra'il"],2],
+["The Quran was revealed over a period of approximately ____ years.",["10","40","23","63"],2],
+["The Quran was first compiled into book form during the caliphate of ____.",["Abu Bakr","Umar","Usman","Ali"],0],
+["The shortest chapter in the Holy Quran is ____.",["Surah Baqarah","Surah Ikhlas","Surah Al-Kawther","Surah Fatihah"],2],
+["Prophet Muhammad (PBUH) was born in the year ____ A.D.",["622","571","610","632"],1],
+["One miracle at the Prophet's birth was the extinguishing of the ____.",["Sun","Fire of Persia","Flood","Moon"],1],
+["The Prophet's title for his absolute truthfulness was ____.",["Al-Ameen","As-Saadiq","Al-Hakeem","Al-Malik"],1],
+["At the time of his marriage to Hazrat Khadija, the Prophet was ____ years old.",["40","25","12","30"],1],
+["The friendly king of Abyssinia who protected early Muslims was ____.",["Abu Jahl","Negus (Najjashi)","Heraclius","Khosrow"],1],
+["The social and economic boycott of Banu Hashim lasted for ____ years.",["10","3","5","1"],1],
+["The Prophet (PBUH) received his first revelation in the ____.",["Masjid-e-Nabawi","Ka'bah","Cave of Hira","Cave of Thoor"],2],
+["Prophethood was granted to Muhammad (PBUH) at the age of ____.",["25","40","63","33"],1],
+["The source of knowledge that starts where the intellect fails is ____.",["Five Senses","Divine Revelation (Wahi)","Logic","Science"],1],
+["Verses revealed after the Hijrat (migration) are referred to as ____ verses.",["Makki","Madani","Ancient","Legal"],1],
+["The Prophet (PBUH) stated that religion is ____ (sincerity).",["Naseehah","Wealth","Power","Rituals"],0],
+["According to Hadith, one sign of a hypocrite is that when he makes a promise, he ____.",["Keeps it","Forgets it","Breaks it","Writes it down"],2],
+["An act that looks like Shariah but has no proof in Quran or Sunnah is ____.",["Sunnah","Biddah","Fard","Mubaah"],1],
+["The primary purpose of human creation is to ____.",["Build cities","Worship Allah","Fight wars","Invent technology"],1],
+["The first human, Adam, was fashioned from ____.",["Fire","Light","Clay, soil, and dust","Water"],2],
+["Fiqh refers to the ____ of interpreting and applying Shariah.",["Divine origin","Human science","Eternal path","Written text"],1],
+["Who is credited as the \"father of Uṣūl al-Fiqh\" for systematizing its principles?",["Abu Bakr","Imam al-Shāfi‘ī","Imam Malik","Imam Hanbal"],1],
+["Al-Ijmā‘ refers to the ____ of qualified scholars on a legal ruling.",["Disagreement","Consensus","War","History"],1],
+["Legitimate scholarly disagreement on subsidiary issues is called ____.",["Ikhtilaf","Fitna","Shirk","Kufr"],0],
+["The Prophet's camel was named ____.",["Buraq","Quswa","Zuljanah","Al-Adha"],1],
+["The consultative body in an Islamic government is known as ____.",["Diwan","Ahl al-Hall wa al-‘Aqd","Bayt al-Mal","Al-Qada"],1],
+["The people of Madinah who welcomed the migrants were the ____.",["Muhajireen","Ansars","Quraysh","Umayyads"],1],
+];
+
+const fibData = [
+["The word \"Islam\" is derived from the Arabic root Salama, which means ____.","peace and submission"],
+["The Quran confirms previous Scriptures and acts as a ____ over them.","witness"],
+["In Arabic, the word ilah means ____.","one who is worshipped"],
+["Shirk is considered an unforgivable sin if a person dies without ____ for it.","repenting"],
+["The default Islamic legal principle is that all things are ____ (permissible) unless proven otherwise.","halal"],
+["Islamic scholars evaluate cryptocurrency for ____, which refers to excessive uncertainty or ambiguity.","Gharar"],
+["Moving tissue within one's own body is called an ____ transplant.","Autologous"],
+["____ is permissible for medicinal use if it has no psychoactive effect and negligible THC.","CBD"],
+["____ is the process where a prohibited substance undergoes a complete chemical change into a pure one.","Istihalah"],
+["In the Western concept of sovereignty, power vests in the ____.","people"],
+["The independent Islamic institution to settle disputes is called ____ (Judiciary).","Al-Qada"],
+["____ refers to firm conviction and belief in the heart.","Tasdiq bi-al-qalb"],
+["The Quran is the literal, ____ of Allah revealed to Muhammad (PBUH).","spoken word"],
+["Wahi descending like a ____ was the most intense form for the Prophet.","bell sound"],
+["The ____ where the Quran was first written is Al-Lauh al-Mahfoodh.","Preserved Tablet"],
+["____ was the primary scribe who supervised the compilation of the Quran.","Zayd bin Thabit"],
+["The Holy Quran consists of ____ chapters (Surahs).","114"],
+["____ is a name for the Quran meaning the book that \"differentiates\" between right and wrong.","Al-Furqan"],
+["The mother of Prophet Muhammad (PBUH) was ____.","Amna binte Wahab"],
+["The event of ____ (opening of the chest) happened during the Prophet's childhood.","Shaq e Sadr"],
+["The Prophet's night journey from Makkah to Jerusalem is known as ____.","Israa"],
+["____ was a slave who was tortured on hot sand for his faith.","Bilal bin Rabah"],
+["The first martyr of Islam, killed by Abu Jahl with a spear, was ____ (RA).","Sumayya"],
+["The period following the deaths of Abu Talib and Khadija is known as the ____.","Year of Sorrow"],
+["The ____ was a pledge of loyalty from the people of Madinah.","Covenant of Aqabah"],
+["During the Hijrah, the Prophet and Abu Bakr hid in the ____ for three days.","Cave of Thoor"],
+["____ refers to the \"Islamic Brotherhood\" established between Ansars and Muhajireen.","Muwakhat"],
+["The first Masjid built by the Prophet upon arriving near Madinah was ____.","Masjid-e-Quba"],
+["The ____ was a treaty that established peace with Jewish tribes.","Constitution of Madinah"],
+["The Battle of Badr took place on the 17th of Ramadhaan in the ____ year of Hijrat.","2nd"],
+["The Prophet taught that all ____ are driven by intention (Niyyah).","actions"],
+["Truthfulness is the key to ____, which leads to Paradise.","righteousness"],
+["Before prophethood, the Prophet was known as ____ for his trustworthiness.","Al-Ameen"],
+["The \"clinging\" substance stage of human embryonic development is called ____.","Alaqah"],
+["____ is the \"divine path\" that is eternal and unchanging.","Sharī‘ah"],
+["Applying an existing ruling to a new situation based on a shared cause is called ____.","Qiyas"],
+["____ refers to the establishment of justice in social, economic, and legal spheres.","Adl"],
+["The Prophet was returned to his mother from the desert at the age of ____.","four"],
+["The servants of the All-Merciful pass their nights ____ and standing before their Lord.","prostrating"],
+["Faithful slaves are ____ in their spending, neither extravagant nor miserly.","moderate"],
+];
+
+const tfData = [
+["The servants of the Rahman walk on earth with arrogance.",false],
+["Islam is a continuation of divine revelations, not a brand-new religion.",true],
+["Tauhid-ar-Rububiyya refers to the Oneness of Allah's Lordship.",true],
+["Minor Shirk immediately puts a person outside the fold of Islam.",false],
+["Lab-grown meat from a pig source is considered Halal.",false],
+["The Prophet said there should be no harming nor reciprocating harm.",true],
+["GMOs are permissible if they are safe and use genes from halal sources.",true],
+["In an Islamic state, the ruler is a sovereign with absolute power.",false],
+["Iman is static and does not increase or decrease.",false],
+["The Quran was revealed to the Prophet all at once in book form.",false],
+["There are 28 chapters of the Quran revealed in Madina.",true],
+["Prophet Muhammad (PBUH) was literate and wrote the Quran himself.",false],
+["The Quran is the only Holy Book remaining in its original form.",true],
+["Abdul Muttalib was the Prophet's biological father.",false],
+["The Prophet (PBUH) married Khadija (RA) when he was 40 years old.",false],
+["Hazrat Umar accepted Islam in the sixth year of Prophethood.",true],
+["The first migration of Muslims was to the city of Madinah.",false],
+["The Mi'raj journey to the seven heavens took place in one night.",true],
+["Exactly 313 Muslims fought in the Battle of Badr.",true],
+["The Prophet's first child who passed away was Fatimah.",false],
+["Sincerity involves being pure and distant from show (ostentation).",true],
+["A permissible act can become an act of worship based on a pious intention.",true],
+["Lying is considered one of the major signs of hypocrisy.",true],
+["Humans were created solely to take care of the environment.",false],
+["Adam was created from a drop of fluid (Nutfah).",false],
+["Fiqh is a human science subject to scholarly discussion and evolution.",true],
+["Ijma' represents the consensus of the entire Muslim population.",false],
+["Differences in fundamental matters of creed (Aqidah) are admissible.",false],
+["Every chapter of the Quran starts with Bismillah except Surah Taubah.",true],
+["The Prophet was born on a Monday.",true],
+["Islamic law is \"frozen in time\" and cannot address modern issues.",false],
+["Cultivated meat requires the source animal to be slaughtered Islamically.",true],
+["Smoking CBD is always considered Halal.",false],
+["Gelatin derived from pork is inherently impure and Haram.",true],
+["The Prophet Muhammad (PBUH) was the head of the first Islamic state.",true],
+["Public office in Islam is a sacred trust (Amanah).",true],
+["Jibril appeared to the Prophet in the form of Sayyiduna Dihyah Kalbi.",true],
+["There are 86 Makki chapters in the Quran.",true],
+["The Prophet's grandfather died when the Prophet was ten years old.",false],
+["Shariah literally means \"the divine path\" or \"way.\"",true],
+];
+
+const sqaData = [
+["What is the religious definition of Islam?","Islam means submission to the will of God and obedience to His law."],
+["What are the three core elements of submission?","Trust in God's commands, action (doing what is right), and humility of the ego."],
+["Name the three types of Tawheed.","Tawheed-ar-Rububiyya (Lordship), Tawheed-al-Uluhiyya (Worship), and Tawheed-al-Asma was-Sifat (Names and Attributes)."],
+["Why is Shirk considered an unforgivable sin?","Because it goes against the intrinsic nature (Fitrah) and assigns Allah's unique rights to created beings."],
+["What is the difference between Major and Minor Shirk?","Major Shirk puts a person beyond Islam (e.g., believing others create), while Minor Shirk (e.g., swearing by other than Allah) leads toward major sins but doesn't necessarily remove one from Islam."],
+["List three effects of Tawheed on human life.","Broad-mindedness, self-respect/independence from other powers, and modesty/humility."],
+["What is the \"Istihalah\" principle in food science?","It is the complete chemical transformation of a substance (like wine to vinegar) that renders the new substance pure and permissible."],
+["Under what conditions is organ donation from a living donor permissible?","The donor must not face death or permanent harm, must give full informed consent, and it must significantly benefit the recipient."],
+["What is the \"Lesser of Two Harms\" principle in medical ethics?","If saving a life conflicts with desecrating a body (like deceased donation), saving the life takes precedence as the greater good."],
+["What is the Islamic ruling on recreational Marijuana?","It is strictly Haram because it intoxicates the mind."],
+["Define \"Risalah\" in the Islamic political system.","It refers to belief in Prophet Muhammad (PBUH) as the last messenger and the practical model for governance and leadership."],
+["How does Islamic sovereignty differ from Western sovereignty?","Western sovereignty rests with the people, whereas Islamic sovereignty (Hakimiyyah) belongs to Allah alone, with rulers acting as vicegerents."],
+["Who are the \"Ahl al-Hall wa al-‘Aqd\"?","They are a consultative body of qualified scholars and leaders who advise the Khalifah and represent the people."],
+["What is the difference between Islam and Iman?","Islam refers to outward physical acts (Five Pillars), while Iman refers to inward conviction of the heart (Six Articles of Faith)."],
+["What is \"Wahi\" in Shar'i terminology?","It is the Divine Word revealed to the Prophets by Allah Almighty."],
+["Describe the stages of Quranic revelation.","Writing in Al-Lauh al-Mahfoodh, revelation to lower heaven (Bait ul Aizzah), and revelation to the Prophet over 23 years."],
+["How was the Quran verified during its first compilation?","Zayd bin Thabit and Umar verified verses via memory, and two reliable witnesses testified they were written in the Prophet's presence."],
+["Why did Caliph Usman standardize the Quranic text?","To prevent different dialects from changing the original meaning as the empire expanded."],
+["List four names of the Holy Quran.","Al-Kitab, Al-Furqan, Al-Zikar, and Al-Wahyi."],
+["What are the major themes of the Quran?","Oneness of God, worship, afterlife/judgment, and guidance for a moral life."],
+["Mention two miracles associated with the Prophet's birth.","The fire of Persia (burning for 1000 years) went out, and agriculture in the region became unusually healthy."],
+["What was the \"Shaq e Sadr\"?","The miraculous \"opening of the chest\" of the Prophet by an angel during his childhood."],
+["Who were the first four people to accept Islam?","Khadija (wife), Abu Bakr (friend), Ali (cousin), and Zaid (freed slave)."],
+["Define \"Israa\" and \"Mairaj.\"","Israa is the night journey from Makkah to Jerusalem; Mairaj is the ascension through the seven heavens to converse with Allah."],
+["What was the \"Year of Sorrow\"?","The year Prophet Muhammad (PBUH) lost his faithful uncle Abu Talib and his wife Khadija (RA)."],
+["What occurred during the Prophet's visit to Ta'if?","He was rejected and pelted with stones until he bled, yet he prayed for the people's guidance instead of their destruction."],
+["What is \"Muwakhat\"?","The bond of \"Islamic Brotherhood\" where the Ansars of Madinah shared their homes and wealth with the Muhajireen."],
+["What is \"Ashaabe Suffah\"?","Followers who had no home or family and lived on a raised platform in the courtyard of Masjid-e-Nabawi."],
+["Who were the \"Munafiqeen\"?","Hypocrites in Madinah who outwardly accepted Islam for political reasons but secretly plotted against the Muslims."],
+["What was the outcome of the Battle of Badr?","The 313 Muslims defeated 1000 Meccans; 70 Kuffar (including Abu Jahl) were killed and 70 taken prisoner."],
+["Define \"Sincerity\" (Ikhlas) in Islam.","Being upright, truthful, and distant from show or ostentation in intention and conduct."],
+["How does intention (Niyyah) affect a deed?","Deeds are based on intention; a sound intention makes a deed valid, while a wicked intention makes it void or sinful."],
+["What are the three signs of a hypocrite according to the Prophet?","When he speaks he lies, when he makes a promise he breaks it, and when he is trusted he betrays that trust."],
+["What is \"Biddah\"?","An act performed with the intention of getting nearer to Allah that has no proof in the Quran or Sunnah."],
+["Why is truthfulness called the foundation of all ethics?","Because it leads to righteousness (piety) and prevents a person from committing other sins out of fear of lying about them."],
+["What are the multilayered purposes of human existence?","To worship Allah, to be His vicegerents (stewards) on Earth, and to be tested for deeds."],
+["Define \"Shariah\" and \"Fiqh.\"","Shariah is the divine, unchanging path revealed by God; Fiqh is the human science of understanding and applying that path."],
+["What are the four sources of law systematized by Imam al-Shafi'i?","Quran, Sunnah, Ijma' (Consensus), and Qiyas (Analogy)."],
+["Why is scholarly disagreement (Ikhtilaf) considered a mercy?","It allows for flexibility, intellectual richness, and adaptation to different circumstances for the Muslim community."],
+["Name four characteristics of the \"Faithful Slaves\" from Surah Furqan.","Walking humbly, replying peacefully to the ignorant, passing the night in prayer, and avoiding extravagance/miserliness."],
+];
+
+let mcqScore = 0, fibScore = 0, tfScore = 0;
+
+function buildMCQ(){
+  const list = document.getElementById('mcq-list');
+  mcqData.forEach((d, i) => {
+    const [q, opts, correct] = d;
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML = `<div class="q"><span class="qnum">${i+1}.</span>${q}</div>
+      <div class="opts">${opts.map((o,j)=>`<div class="opt" data-idx="${j}">${o}</div>`).join('')}</div>`;
+    div.querySelectorAll('.opt').forEach(optEl=>{
+      optEl.addEventListener('click', ()=>{
+        if(div.dataset.answered) return;
+        div.dataset.answered = '1';
+        const idx = parseInt(optEl.dataset.idx);
+        div.querySelectorAll('.opt').forEach(o=>o.classList.add('disabled'));
+        div.querySelector(`.opt[data-idx="${correct}"]`).classList.add('correct');
+        if(idx !== correct) optEl.classList.add('incorrect');
+        else { mcqScore++; document.getElementById('mcq-score').textContent = mcqScore; }
+      });
+    });
+    list.appendChild(div);
+  });
+}
+
+function buildFIB(){
+  const list = document.getElementById('fib-list');
+  fibData.forEach((d, i) => {
+    const [q, ans] = d;
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML = `<div class="q"><span class="qnum">${i+1}.</span>${q}</div>
+      <input type="text" class="fib-input" placeholder="Your answer...">
+      <button class="fib-check">Check</button>
+      <div class="fib-result"></div>`;
+    const input = div.querySelector('.fib-input');
+    const btn = div.querySelector('.fib-check');
+    const result = div.querySelector('.fib-result');
+    const check = ()=>{
+      if(div.dataset.answered) return;
+      const val = input.value.trim().toLowerCase();
+      const correct = ans.toLowerCase();
+      const isMatch = val.length>0 && (correct.includes(val) || val.includes(correct.split(' ')[0]));
+      div.dataset.answered = '1';
+      input.disabled = true; btn.disabled = true;
+      if(val === correct || isMatch){
+        result.textContent = `Correct! Answer: ${ans}`;
+        result.className = 'fib-result good';
+        fibScore++; document.getElementById('fib-score').textContent = fibScore;
+      } else {
+        result.textContent = `Correct answer: ${ans}`;
+        result.className = 'fib-result bad';
+      }
+    };
+    btn.addEventListener('click', check);
+    input.addEventListener('keydown', e=>{ if(e.key==='Enter') check(); });
+    list.appendChild(div);
+  });
+}
+
+function buildTF(){
+  const list = document.getElementById('tf-list');
+  tfData.forEach((d, i) => {
+    const [q, ans] = d;
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML = `<div class="q"><span class="qnum">${i+1}.</span>${q}</div>
+      <div class="tf-buttons">
+        <button data-val="true">True</button>
+        <button data-val="false">False</button>
+      </div>`;
+    div.querySelectorAll('.tf-buttons button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(div.dataset.answered) return;
+        div.dataset.answered = '1';
+        const val = btn.dataset.val === 'true';
+        div.querySelectorAll('.tf-buttons button').forEach(b=>{
+          if((b.dataset.val==='true') === ans) b.classList.add('correct');
+        });
+        if(val !== ans) btn.classList.add('incorrect');
+        else { tfScore++; document.getElementById('tf-score').textContent = tfScore; }
+      });
+    });
+    list.appendChild(div);
+  });
+}
+
+function buildSQA(){
+  const list = document.getElementById('sqa-list');
+  sqaData.forEach((d, i) => {
+    const [q, a] = d;
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML = `<div class="sqa-q"><span class="qnum">${i+1}.</span>${q}</div>
+      <button class="ans-toggle">Show Answer</button>
+      <div class="ans-box">${a}</div>`;
+    const toggle = div.querySelector('.ans-toggle');
+    const box = div.querySelector('.ans-box');
+    toggle.addEventListener('click', ()=>{
+      box.classList.toggle('show');
+      toggle.textContent = box.classList.contains('show') ? 'Hide Answer' : 'Show Answer';
+    });
+    list.appendChild(div);
+  });
+}
+
+buildMCQ(); buildFIB(); buildTF(); buildSQA();
+
+document.querySelectorAll('.navbtn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.target).classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
